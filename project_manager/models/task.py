@@ -11,6 +11,7 @@
 - done_at: str     完成时间
 """
 
+from project_manager.exceptions import InvalidDataError
 from datetime import datetime
 
 # 合法的任务状态与优先级常量
@@ -35,11 +36,11 @@ class Task:
         """初始化 Task 实例。"""
         # 卫语句：构造时即校验合法性，防止产生非法状态的对象
         if priority not in VALID_TASK_PRIORITIES:
-            raise ValueError(
+            raise InvalidDataError(
                 f"Task.__init__: 优先级 '{priority}' 不合法，合法值为: {VALID_TASK_PRIORITIES}"
             )
         if status not in VALID_TASK_STATUSES:
-            raise ValueError(
+            raise InvalidDataError(
                 f"Task.__init__: 状态 '{status}' 不合法，合法值为: {VALID_TASK_STATUSES}"
             )
 
@@ -60,7 +61,7 @@ class Task:
         """更新任务状态，并自动联动更新 done_at 完成时间。"""
         # 卫语句：先拦截非法状态
         if new_status not in VALID_TASK_STATUSES:
-            raise ValueError(
+            raise InvalidDataError(
                 f"Task.update_status: 目标任务状态 '{new_status}' 不合法，合法状态为: {VALID_TASK_STATUSES}"
             )
 

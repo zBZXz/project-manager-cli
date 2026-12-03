@@ -11,6 +11,8 @@
 
 from datetime import datetime
 
+from project_manager.exceptions import InvalidDataError
+
 # 合法的项目状态常量
 VALID_PROJECT_STATUSES = ("active", "completed", "archived")
 
@@ -37,7 +39,7 @@ class Project:
         """
         # 卫语句：构造时即校验状态合法性
         if status not in VALID_PROJECT_STATUSES:
-            raise ValueError(
+            raise InvalidDataError(
                 f"Project.__init__: 项目状态 '{status}' 不合法，合法状态为: {VALID_PROJECT_STATUSES}"
             )
 
@@ -61,7 +63,7 @@ class Project:
     def update_status(self, new_status: str) -> None:
         """更新项目状态，并自动刷新 updated_at 更新时间。"""
         if new_status not in VALID_PROJECT_STATUSES:
-            raise ValueError(
+            raise InvalidDataError(
                 f"Project.update_status: 目标项目状态 '{new_status}' 不合法，合法状态为: {VALID_PROJECT_STATUSES}"
             )
 

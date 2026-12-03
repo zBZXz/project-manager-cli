@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from project_manager.exceptions import InvalidDataError
 from project_manager.models.project import Project
 from project_manager.models.task import Task
 from project_manager.services.project_service import (
@@ -88,7 +89,7 @@ def main() -> None:
     print("-> 尝试传入非法状态 'unknown_status'...")
     try:
         t1.update_status("unknown_status")
-    except ValueError as e:
+    except InvalidDataError as e:
         print(f"-> [成功拦截非法操作] 捕获到预期异常: {e}")
 
     print()
